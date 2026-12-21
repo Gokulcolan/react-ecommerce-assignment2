@@ -1,0 +1,189 @@
+.customer-say-section {
+  background: #fafafa;
+  padding: 64px 24px 56px;
+  margin-top: 48px;
+}
+
+.customer-say-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.customer-say-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.customer-say-header h2 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.customer-say-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.customer-say-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.review-split-card {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ececef;
+}
+
+.review-portrait {
+  background: #f3f2ef;
+  min-height: 260px;
+}
+
+.review-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.review-body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.review-quote {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #4b5563;
+  flex: 1;
+}
+
+.review-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.review-verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid #16a34a;
+  color: #16a34a;
+}
+
+.review-divider {
+  height: 1px;
+  background: #efefef;
+  margin: 14px 0;
+}
+
+.review-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-product-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f3f2ef;
+  flex-shrink: 0;
+}
+
+.review-product-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.review-product-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-product-price {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.review-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.review-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #111827;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.review-dot.active {
+  opacity: 1;
+  box-shadow: 0 0 0 4px #fafafa, 0 0 0 5.5px #111827;
+}
+
+@media (max-width: 960px) {
+  .customer-say-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .review-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .review-portrait {
+    height: 240px;
+  }
+}

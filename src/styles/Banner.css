@@ -1,0 +1,377 @@
+.banner {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  overflow: hidden;
+  background: #f5f2ed;
+}
+
+/* Stack slides cleanly */
+.banner-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 60px 8%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(4%, 0, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.85s;
+  z-index: 1;
+}
+
+.banner-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+  z-index: 2;
+}
+
+/* Background image: smooth Ken Burns zoom-out */
+.banner-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 1;
+  transform: scale(1.08) translate3d(1.2%, 0, 0);
+  transition:
+    transform 6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s ease;
+  backface-visibility: hidden;
+  filter: brightness(0.97);
+  object-position: right 12%;
+}
+
+.banner-slide.active .banner-bg-image {
+  transform: scale(1) translate3d(0, 0, 0);
+  filter: brightness(1);
+}
+
+/* Crisp text rendering (no will-change blur on text) */
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 550px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.banner-subtitle,
+.banner-content h1,
+.banner-description,
+.banner-btn {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-slide.active .banner-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+.banner-slide.active .banner-content h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.26s;
+}
+
+.banner-slide.active .banner-description {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.38s;
+}
+
+.banner-slide.active .banner-btn {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.48s;
+}
+
+.banner-subtitle {
+  color: #e53935;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.banner-content h1 {
+  font-size: 56px;
+  line-height: 1.15;
+  color: #1c1c1c;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+.banner-content h1 span {
+  color: #e53935;
+}
+
+.banner-description {
+  font-size: 16px;
+  color: #3a3a3a;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+/* Attractive Button: liquid red wipe + lift + arrow slide */
+.banner-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: #1c1c1c;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 24px rgba(28, 28, 28, 0.16);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #e53935 0%, #ff6b6b 100%);
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.banner-btn > *,
+.banner-btn {
+  isolation: isolate;
+}
+
+.banner-btn svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(229, 57, 53, 0.32);
+}
+
+.banner-btn:hover::before {
+  transform: translateX(0);
+}
+
+.banner-btn:hover svg {
+  transform: translateX(5px);
+}
+
+.banner-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Note: if you have a separate submit button class (e.g. .submit-btn), reuse the same effect: */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  background: #1c1c1c;
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(229, 57, 53, 0.28);
+}
+
+/* Navigation Arrows */
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-arrow:hover {
+  background: #222;
+  color: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.banner-arrow.left {
+  left: 20px;
+}
+
+.banner-arrow.right {
+  right: 20px;
+}
+
+/* Bottom Dots */
+.banner-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #222;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s ease;
+}
+
+.banner-dot.active {
+  width: 34px;
+  border-radius: 10px;
+  border-color: #222;
+  background: rgba(34, 34, 34, 0.15);
+}
+
+.banner-dot.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #222;
+  transform-origin: left;
+  animation: dotProgress 5s linear forwards;
+}
+
+.banner:hover .banner-dot.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes dotProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .banner {
+    height: 450px;
+  }
+
+  .banner-slide {
+    padding: 50px 5%;
+  }
+
+  .banner-content h1 {
+    font-size: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .banner {
+    height: 380px;
+  }
+
+  .banner-slide {
+    padding: 40px 20px;
+    align-items: flex-end;
+  }
+
+  .banner-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.25)
+    );
+    z-index: 1;
+  }
+
+  .banner-content h1 {
+    font-size: 32px;
+  }
+
+  .banner-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .banner-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .banner-arrow.left {
+    left: 10px;
+  }
+
+  .banner-arrow.right {
+    right: 10px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+  .banner-content h1 {
+    font-size: 27px;
+  }
+}

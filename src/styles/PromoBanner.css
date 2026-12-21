@@ -1,0 +1,150 @@
+
+.promo-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 75px 5% 55px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.promo-card {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f3f2f0;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.promo-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promo-card:hover img {
+  transform: scale(1.06);
+}
+
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.72),
+      transparent 42%
+    ),
+    linear-gradient(
+      to top,
+      rgba(20, 20, 20, 0.65),
+      transparent 48%
+    );
+}
+
+.promo-copy p {
+  margin: 0 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e53935;
+}
+
+.promo-copy h3 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #181818;
+}
+
+.promo-btn {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.92);
+  color: #181818;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.promo-card:hover .promo-btn,
+.promo-btn:hover {
+  background: #181818;
+  color: #fff;
+  border-color: #181818;
+  transform: translateY(-2px);
+}
+
+.promo-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.promo-card:hover .promo-btn svg {
+  transform: translate(2px, -2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .promo-grid {
+    gap: 16px;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .promo-overlay {
+    padding: 20px;
+  }
+
+  .promo-btn {
+    padding: 10px 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 25px 18px 40px;
+  }
+
+  .promo-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .promo-overlay {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-card img,
+  .promo-btn,
+  .promo-btn svg {
+    transition: none;
+  }
+}
