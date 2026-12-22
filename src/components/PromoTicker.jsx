@@ -1,17 +1,8 @@
 import { Zap } from "lucide-react";
 import "../styles/HomeSections.css";
+import { TICKER_ITEMS, TICKER_TRACKS } from "../data/product";
 
-const TICKER_ITEMS = [
-  "FREE SHIPPING ON ALL ORDERS OVER $20.00",
-  "RETURNS ARE FREE WITHIN 14 DAYS",
-  "NEW ARRIVALS ADDED WEEKLY",
-  "SECURE CHECKOUT & EASY EXCHANGES",
-];
 
-const TICKER_TRACKS = [
-  { id: "primary", hidden: false },
-  { id: "loop", hidden: true },
-];
 
 const PromoTicker = () => {
   return (

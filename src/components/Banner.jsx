@@ -1,42 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import slide1Img from "../assets/Banner/slider-fashion-eleganNest3.avif";
-import slide2Img from "../assets/Banner/slider-fashion-eleganNest2.avif";
-import slide3Img from "../assets/Banner/slider-fashion-eleganNest1.avif";
 import "../styles/Banner.css";
+import { BANNER_SLIDES } from "../data/product";
 
-const SLIDES = [
-  {
-    id: 1,
-    subtitle: "NEW SEASON COLLECTION",
-    title: "Discover Your",
-    highlight: "Style",
-    description:
-      "Explore our latest collection with amazing styles and exclusive offers.",
-    image: slide1Img,
-    alt: "Latest fashion collection",
-  },
-  {
-    id: 2,
-    subtitle: "EFFORTLESS ELEGANCE",
-    title: "Mix & Match",
-    highlight: "Layers",
-    description:
-      "Create endless styles with our versatile layers for every occasion.",
-    image: slide2Img,
-    alt: "Mix and match fashion layers",
-  },
-  {
-    id: 3,
-    subtitle: "LIMITED EDITION DROP",
-    title: "Modern Wardrobe",
-    highlight: "Essentials",
-    description:
-      "Timeless silhouettes and comfortable fabrics designed for daily wear.",
-    image: slide3Img,
-    alt: "Modern wardrobe essentials",
-  },
-];
 
 const AUTO_SLIDE_MS = 5000;
 
@@ -45,18 +11,18 @@ const Banner = ({ onShopClick }) => {
   const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = () => {
-    setCurrent((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
+    setCurrent((prev) => (prev === BANNER_SLIDES.length - 1 ? 0 : prev + 1));
   };
 
   const prevSlide = () => {
-    setCurrent((prev) => (prev === 0 ? SLIDES.length - 1 : prev - 1));
+    setCurrent((prev) => (prev === 0 ? BANNER_SLIDES.length - 1 : prev - 1));
   };
 
   useEffect(() => {
     if (isPaused) return undefined;
 
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev === SLIDES.length - 1 ? 0 : prev + 1));
+      setCurrent((prev) => (prev === BANNER_SLIDES.length - 1 ? 0 : prev + 1));
     }, AUTO_SLIDE_MS);
 
     return () => clearInterval(timer);
@@ -84,7 +50,7 @@ const Banner = ({ onShopClick }) => {
         className="banner-track"
         style={{ transform: `translateX(-${current * 100}%)` }}
       >
-        {SLIDES.map((slide, index) => (
+        {BANNER_SLIDES.map((slide, index) => (
           <div
             key={slide.id}
             className={`banner-slide ${index === current ? "active" : ""}`}
@@ -133,7 +99,7 @@ const Banner = ({ onShopClick }) => {
       </button>
 
       <div className="banner-dots">
-        {SLIDES.map((slide, index) => (
+        {BANNER_SLIDES.map((slide, index) => (
           <button
             type="button"
             key={slide.id}

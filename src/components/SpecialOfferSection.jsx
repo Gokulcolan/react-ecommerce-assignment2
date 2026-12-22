@@ -2,29 +2,9 @@ import { ArrowUpRight, Headphones, RotateCcw, ShieldCheck, Truck } from "lucide-
 import "../styles/SpecialOfferSection.css";
 import LeftImage from "../assets/SpecialOffer/banner-w-text1.avif";
 import RightImage from "../assets/SpecialOffer/banner-w-text2.avif";
+import { TRUST_ITEMS } from "../data/product";
 
-const TRUST_ITEMS = [
-  {
-    icon: RotateCcw,
-    title: "14-Day Returns",
-    subtitle: "Risk-free shopping with easy returns.",
-  },
-  {
-    icon: Truck,
-    title: "Free Shipping",
-    subtitle: "No extra costs, just the price you see.",
-  },
-  {
-    icon: Headphones,
-    title: "24/7 Support",
-    subtitle: "24/7 support, always here just for you.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Member Discounts",
-    subtitle: "Special prices for our loyal customers.",
-  },
-];
+
 
 const scrollToCatalog = () => {
   const target =

@@ -1,3 +1,19 @@
+import slide1Img from "../assets/Banner/slider-fashion-eleganNest3.avif";
+import slide2Img from "../assets/Banner/slider-fashion-eleganNest2.avif";
+import slide3Img from "../assets/Banner/slider-fashion-eleganNest1.avif";
+
+import clsImg1 from "../assets/Collections/cls-circle1.avif";
+import clsImg2 from "../assets/Collections/cls-circle2.avif";
+import clsImg3 from "../assets/Collections/cls-circle3.avif";
+import clsImg4 from "../assets/Collections/cls-circle4.avif";
+import clsImg5 from "../assets/Collections/cls-circle5.avif";
+import clsImg6 from "../assets/Collections/gallery-4.avif";
+import BannerClsImg1 from "../assets/PromoBanner/banner-cls3.avif";
+import BannerClsImg2 from "../assets/PromoBanner/banner-cls4.avif";
+import BannerClsImg3 from "../assets/PromoBanner/banner-cls5.avif";
+import { FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
+import { Headphones, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+
 const activewearFiles = import.meta.glob("../assets/ActiveWear/*.avif", {
   eager: true,
   import: "default",
@@ -33,6 +49,11 @@ const socksFiles = import.meta.glob("../assets/socks/*.avif", {
   import: "default",
 });
 
+const videoFiles = import.meta.glob("../assets/videos/*.{mp4,webm}", {
+  eager: true,
+  import: "default",
+});
+
 const extraProductFiles = import.meta.glob(
   "../assets/old/*.{jpg,jpeg,png,webp,avif}",
   {
@@ -54,6 +75,7 @@ function pickAsset(globMap, prefixOrExact) {
 }
 
 const DEFAULT_APPAREL_SIZES = ["XS", "S", "M", "L", "XL"];
+
 const DEFAULT_SHOE_SIZES = ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"];
 
 const CATEGORY_COLORS = {
@@ -176,9 +198,24 @@ const BADGE_BY_ID = {
   852: null,
 };
 
+export const PRODUCT_VIDEOS = [
+  {
+    id: "vid-701",
+    productId: 701,
+    title: "Teal Racerback Crop Tank Preview",
+    url: pickAsset(videoFiles, "demo.mp4"),
+  },
+  {
+    id: "vid-705",
+    productId: 807,
+    title: "Onyx Contour Gym Set Preview",
+    url: pickAsset(videoFiles, "demo.mp4"),
+  },
+];
+
 const rawProducts = [
   // Activewear (highest sold ranks so Best Selling prioritizes Activewear)
-  
+
   {
     id: 701,
     name: "Teal Racerback Crop Tank",
@@ -1675,7 +1712,12 @@ const products = rawProducts.map((item) => {
   const hasBadge = badgePct === 30 || badgePct === 40 || badgePct === 50;
   const originalPrice = Number(item.originalPrice ?? item.price ?? 0);
   const price = Number(item.price ?? 0);
-
+  const videoByProductId = new Map(
+    PRODUCT_VIDEOS.filter((entry) => entry.url).map((entry) => [
+      entry.productId,
+      entry.url,
+    ]),
+  );
   return {
     ...item,
     title: item.name,
@@ -1688,15 +1730,187 @@ const products = rawProducts.map((item) => {
     discountPercentage: hasBadge ? badgePct : 0,
     discount: hasBadge ? `-${badgePct}%` : null,
     compareAt: hasBadge ? originalPrice : null,
-    colors:
-      item.colors ??
+    colors: item.colors ??
       CATEGORY_COLORS[item.category] ?? [{ name: "Default", hex: "#1c1c1c" }],
     description:
       item.description ??
       `${item.name} by ${item.brand} in ${item.category}, curated for the Modave editorial catalog.`,
     image: images[0]?.url ?? "",
     images,
+    video: item.video ?? videoByProductId.get(item.id) ?? null,
   };
 });
 
 export default products;
+
+export const BANNER_SLIDES = [
+  {
+    id: 1,
+    subtitle: "NEW SEASON COLLECTION",
+    title: "Discover Your",
+    highlight: "Style",
+    description:
+      "Explore our latest collection with amazing styles and exclusive offers.",
+    image: slide1Img,
+    alt: "Latest fashion collection",
+  },
+  {
+    id: 2,
+    subtitle: "EFFORTLESS ELEGANCE",
+    title: "Mix & Match",
+    highlight: "Layers",
+    description:
+      "Create endless styles with our versatile layers for every occasion.",
+    image: slide2Img,
+    alt: "Mix and match fashion layers",
+  },
+  {
+    id: 3,
+    subtitle: "LIMITED EDITION DROP",
+    title: "Modern Wardrobe",
+    highlight: "Essentials",
+    description:
+      "Timeless silhouettes and comfortable fabrics designed for daily wear.",
+    image: slide3Img,
+    alt: "Modern wardrobe essentials",
+  },
+];
+
+export const COLLECTIONS = [
+  { id: "new-in", label: "New In", image: clsImg1 },
+  { id: "promotion", label: "Promotion", image: clsImg2 },
+  { id: "clothing", label: "Clothing", image: clsImg3 },
+  { id: "shoes", label: "Shoes", image: clsImg4 },
+  { id: "bags", label: "Bags", image: clsImg5 },
+  { id: "accessories", label: "Accessories", image: clsImg6 },
+];
+
+export const FOOTER_COLUMNS = [
+  {
+    heading: "Shop",
+    links: [
+      { label: "New Arrivals", href: "#catalog" },
+      { label: "Clothings", href: "#catalog" },
+      { label: "Activewear", href: "#catalog" },
+      { label: "Accessories", href: "#catalog" },
+      { label: "Home & Decor", href: "#catalog" },
+    ],
+  },
+  {
+    heading: "Editorial",
+    links: [
+      { label: "Collections", href: "#collections" },
+      { label: "Capsule Edit", href: "#promo-banners" },
+      { label: "Lookbook", href: "#catalog" },
+      { label: "About TechnoSport", href: "#top" },
+    ],
+  },
+  {
+    heading: "Customer Care",
+    links: [
+      { label: "Shipping & Delivery", href: "#shipping" },
+      { label: "Returns & Exchanges", href: "#returns" },
+      { label: "Size Guide", href: "#size-guide" },
+      { label: "Contact Support", href: "#contact" },
+    ],
+  },
+];
+
+export const PAYMENT_METHODS = [
+  "UPI",
+  "Visa",
+  "Mastercard",
+  "RuPay",
+  "NetBanking",
+];
+
+export const TRENDING_TERMS = [
+  "Trench Coat",
+  "Sunglasses",
+  "Activewear",
+  "Linen Shirt",
+  "Seasonal",
+];
+
+export const NAV_ITEMS = [
+  { label: "Home", href: "#top" },
+  { label: "Shop", href: "#catalog" },
+  { label: "Categories", href: "#collections" },
+  { label: "Products", href: "#catalog" },
+  { label: "About Us", href: "#promo-banners" },
+  { label: "Contact Us", href: "#footer" },
+];
+
+export const BANNERS = [
+  {
+    id: "capsule",
+    title: "Capsule Collection",
+    subtitle: "UP TO 40% OFF",
+    cta: "Shop Collection",
+    image: BannerClsImg1,
+  },
+  {
+    id: "resort",
+    title: "Resort Edit",
+    subtitle: "NEW ARRIVALS",
+    cta: "Shop Collection",
+    image: BannerClsImg2,
+  },
+  {
+    id: "crossbody",
+    title: "Crossbody Bag",
+    subtitle: "UP TO 40% OFF",
+    cta: "Shop Collection",
+    image: BannerClsImg3,
+  },
+];
+
+export const TICKER_ITEMS = [
+  "FREE SHIPPING ON ALL ORDERS OVER $20.00",
+  "RETURNS ARE FREE WITHIN 14 DAYS",
+  "NEW ARRIVALS ADDED WEEKLY",
+  "SECURE CHECKOUT & EASY EXCHANGES",
+];
+
+export const TICKER_TRACKS = [
+  { id: "primary", hidden: false },
+  { id: "loop", hidden: true },
+];
+
+export const TRUST_ITEMS = [
+  {
+    icon: RotateCcw,
+    title: "14-Day Returns",
+    subtitle: "Risk-free shopping with easy returns.",
+  },
+  {
+    icon: Truck,
+    title: "Free Shipping",
+    subtitle: "No extra costs, just the price you see.",
+  },
+  {
+    icon: Headphones,
+    title: "24/7 Support",
+    subtitle: "24/7 support, always here just for you.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Member Discounts",
+    subtitle: "Special prices for our loyal customers.",
+  },
+];
+
+export const SOCIAL_LINKS = [
+  { id: "twitter", label: "Twitter", href: "#twitter", Icon: FaTwitter },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "#instagram",
+    Icon: FaInstagram,
+  },
+  { id: "youtube", label: "YouTube", href: "#youtube", Icon: FaYoutube },
+];
+
+export const CURRENCIES = ["USD", "INR"];
+
+export const LANGUAGES = ["English", "Tamil"];

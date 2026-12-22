@@ -183,11 +183,7 @@ const ProductCatalog = ({
     const ownImages = (item.images ?? []).map(getImageUrl).filter(Boolean);
     const fallbackImage = getImageUrl(item.image) || "";
     const baseImages =
-      ownImages.length > 0
-        ? ownImages
-        : fallbackImage
-          ? [fallbackImage]
-          : [];
+      ownImages.length > 0 ? ownImages : fallbackImage ? [fallbackImage] : [];
 
     const poolWithoutOwn = catalogImagePool.filter(
       (url) => !baseImages.includes(url),
@@ -450,7 +446,18 @@ const ProductCatalog = ({
                     <span className="badge-discount">{discountBadge}</span>
                   )}
 
-                  {coverImage ? (
+                  {item.video ? (
+                    <video
+                      src={item.video}
+                      poster={coverImage || undefined}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={title}
+                    />
+                  ) : coverImage ? (
                     <img src={coverImage} alt={title} draggable={false} />
                   ) : (
                     <div className="image-placeholder">No image</div>

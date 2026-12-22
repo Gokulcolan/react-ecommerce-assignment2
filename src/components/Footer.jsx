@@ -1,41 +1,9 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import "../styles/Footer.css";
+import { FOOTER_COLUMNS, PAYMENT_METHODS } from "../data/product";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const FOOTER_COLUMNS = [
-  {
-    heading: "Shop",
-    links: [
-      { label: "New Arrivals", href: "#catalog" },
-      { label: "Clothings", href: "#catalog" },
-      { label: "Activewear", href: "#catalog" },
-      { label: "Accessories", href: "#catalog" },
-      { label: "Home & Decor", href: "#catalog" },
-    ],
-  },
-  {
-    heading: "Editorial",
-    links: [
-      { label: "Collections", href: "#collections" },
-      { label: "Capsule Edit", href: "#promo-banners" },
-      { label: "Lookbook", href: "#catalog" },
-      { label: "About TechnoSport", href: "#top" },
-    ],
-  },
-  {
-    heading: "Customer Care",
-    links: [
-      { label: "Shipping & Delivery", href: "#shipping" },
-      { label: "Returns & Exchanges", href: "#returns" },
-      { label: "Size Guide", href: "#size-guide" },
-      { label: "Contact Support", href: "#contact" },
-    ],
-  },
-];
-
-const PAYMENT_METHODS = ["UPI", "Visa", "Mastercard", "RuPay", "NetBanking"];
 
 function Footer() {
   const [email, setEmail] = useState("");
@@ -65,7 +33,11 @@ function Footer() {
               curated for everyday longevity.
             </p>
 
-            <form className="footer-newsletter" onSubmit={handleSubmit} noValidate>
+            <form
+              className="footer-newsletter"
+              onSubmit={handleSubmit}
+              noValidate
+            >
               <label htmlFor="footer-email" className="footer-label">
                 Join the dispatch
               </label>
@@ -121,14 +93,19 @@ function Footer() {
 
         <div className="footer-bottom">
           <div className="footer-meta">
-            <span>© {new Date().getFullYear()} TechnoSport. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()} TechnoSport. All rights reserved.
+            </span>
             <span className="footer-divider" aria-hidden="true">
               ·
             </span>
             <span>INR (₹)</span>
           </div>
 
-          <div className="footer-payments" aria-label="Accepted payment methods">
+          <div
+            className="footer-payments"
+            aria-label="Accepted payment methods"
+          >
             {PAYMENT_METHODS.map((method) => (
               <span key={method} className="footer-payment-pill">
                 {method}

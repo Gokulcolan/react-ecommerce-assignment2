@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { Check, Star } from "lucide-react";
 import productsData from "../data/product";
-import "../styles/CustomerSay.css";
 import LeftImage from "../assets/Customer/tes-1.avif";
 import RightImage from "../assets/Customer/tes-2.avif";
+import "../styles/CustomerSay.css";
+
+const PER_PAGE = 2;
 
 const REVIEWS = [
   {
@@ -51,8 +53,6 @@ const REVIEWS = [
     fallbackPrice: 64.99,
   },
 ];
-
-const PER_PAGE = 2;
 
 const getProductImage = (product) => {
   if (!product) return "";

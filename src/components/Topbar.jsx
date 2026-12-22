@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
 import "../styles/Topbar.css";
+import { CURRENCIES, LANGUAGES, SOCIAL_LINKS } from "../data/product";
 
 const MESSAGE_ROTATION_MS = 3000;
 
@@ -25,21 +25,7 @@ const MESSAGES = [
   },
 ];
 
-const SOCIAL_LINKS = [
-  { id: "twitter", label: "Twitter", href: "#twitter", Icon: FaTwitter },
-  { id: "instagram", label: "Instagram", href: "#instagram", Icon: FaInstagram },
-  { id: "youtube", label: "YouTube", href: "#youtube", Icon: FaYoutube },
-];
-
-const CURRENCIES = ["USD", "INR"];
-const LANGUAGES = ["English", "Tamil"];
-
-const Topbar = ({
-  currency,
-  onCurrencyChange,
-  language,
-  onLanguageChange,
-}) => {
+const Topbar = ({ currency, onCurrencyChange, language, onLanguageChange }) => {
   const [currentMessage, setCurrentMessage] = useState(0);
   const [localCurrency, setLocalCurrency] = useState("INR");
   const [localLanguage, setLocalLanguage] = useState("English");

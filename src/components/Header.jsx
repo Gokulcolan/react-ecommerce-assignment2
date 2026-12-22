@@ -12,23 +12,8 @@ import {
 import Logo from "../assets/Logo/technosport_logo.png";
 
 import "../styles/Header.css";
+import { NAV_ITEMS, TRENDING_TERMS } from "../data/product";
 
-const TRENDING_TERMS = [
-  "Trench Coat",
-  "Sunglasses",
-  "Activewear",
-  "Linen Shirt",
-  "Seasonal",
-];
-
-const NAV_ITEMS = [
-  { label: "Home", href: "#top" },
-  { label: "Shop", href: "#catalog" },
-  { label: "Categories", href: "#collections" },
-  { label: "Products", href: "#catalog" },
-  { label: "About Us", href: "#promo-banners" },
-  { label: "Contact Us", href: "#footer" },
-];
 
 const getProductImage = (item) => {
   const first = item?.images?.[0] ?? item?.image;
