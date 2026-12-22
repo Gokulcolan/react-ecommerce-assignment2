@@ -60,6 +60,7 @@ const ExploreCollections = ({ onSelectCategory, onNavigate }) => {
                 src={item.image}
                 alt={item.label}
                 className="collection-image"
+                draggable={false}
               />
             </div>
 
