@@ -42,7 +42,9 @@ const QuickViewAccordion = ({ id, question, answer, isOpen, onToggle }) => (
 
 const ProductQuickViewModal = ({
   product,
+  galleryImages = [],
   initialColorHex,
+  initialImageIdx = 0,
   onClose,
   onColorChange,
   onAddToCart,
@@ -50,19 +52,21 @@ const ProductQuickViewModal = ({
 }) => {
   const images = useMemo(() => {
     if (!product) return [];
-    const raw =
-      product.images?.length > 0
-        ? product.images
-        : product.image
-          ? [product.image]
-          : [];
-    return raw
+    const source =
+      Array.isArray(galleryImages) && galleryImages.length > 0
+        ? galleryImages
+        : product.images?.length > 0
+          ? product.images
+          : product.image
+            ? [product.image]
+            : [];
+    return source
       .map((entry, index) => ({
         label: getImageLabel(entry, index),
         url: getImageUrl(entry),
       }))
       .filter((item) => Boolean(item.url));
-  }, [product]);
+  }, [product, galleryImages]);
 
   const colors = product?.colors ?? [];
 
@@ -97,14 +101,14 @@ const ProductQuickViewModal = ({
     const firstEnabledColor = colors.find((c) => !c.disabled && c.stock !== 0);
     const firstSize = sizes[0];
 
-    setImageIdx(0);
+    setImageIdx(images.length > 0 ? initialImageIdx % images.length : 0);
     setQuantity(1);
     setSelectedColor((matched ?? firstEnabledColor ?? colors[0])?.name ?? "");
     setSelectedSize(
       typeof firstSize === "string" ? firstSize : (firstSize?.label ?? ""),
     );
     setOpenFaq(null);
-  }, [product?.id, initialColorHex, colors, sizes]);
+  }, [product?.id, initialColorHex, initialImageIdx, images.length, colors, sizes]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -159,6 +163,7 @@ const ProductQuickViewModal = ({
 
   const buildCartPayload = () => ({
     ...product,
+    image: selectedImage || product.image || product.posterUrl || "",
     quantity,
     selectedColor,
     selectedSize: sizes.length > 0 ? selectedSize : null,
@@ -311,13 +316,13 @@ const ProductQuickViewModal = ({
                 </p>
 
                 <div className="color-options">
-                  {colors.map((color) => {
+                  {colors.map((color, colorIndex) => {
                     const isDisabled = Boolean(
                       color.disabled || color.stock === 0,
                     );
                     return (
                       <button
-                        key={color.name}
+                        key={`${color.name}-${color.hex}-${colorIndex}`}
                         type="button"
                         disabled={isDisabled}
                         className={`color-option ${
@@ -326,7 +331,10 @@ const ProductQuickViewModal = ({
                         style={{ backgroundColor: color.hex }}
                         onClick={() => {
                           setSelectedColor(color.name);
-                          onColorChange?.(product.id, color.hex);
+                          onColorChange?.(product.id, color.hex, colorIndex);
+                          if (images.length > 0) {
+                            setImageIdx(colorIndex % images.length);
+                          }
                         }}
                         aria-label={
                           isDisabled

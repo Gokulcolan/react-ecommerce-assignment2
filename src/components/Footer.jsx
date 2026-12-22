@@ -21,7 +21,7 @@ const FOOTER_COLUMNS = [
       { label: "Collections", href: "#collections" },
       { label: "Capsule Edit", href: "#promo-banners" },
       { label: "Lookbook", href: "#catalog" },
-      { label: "About Modave", href: "#top" },
+      { label: "About TechnoSport", href: "#top" },
     ],
   },
   {
@@ -59,7 +59,7 @@ function Footer() {
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-brand-col">
-            <p className="footer-logo">MODAVE.</p>
+            <p className="footer-logo">TechnoSport</p>
             <p className="footer-blurb">
               Minimalist wardrobe essentials, objects, and seasonal edits
               curated for everyday longevity.
@@ -97,7 +97,7 @@ function Footer() {
               )}
               {status === "subscribed" && (
                 <p className="footer-feedback is-success" role="status">
-                  You&apos;re subscribed to Modave updates.
+                  You&apos;re subscribed to TechnoSport updates.
                 </p>
               )}
             </form>
@@ -121,7 +121,7 @@ function Footer() {
 
         <div className="footer-bottom">
           <div className="footer-meta">
-            <span>© {new Date().getFullYear()} Modave. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} TechnoSport. All rights reserved.</span>
             <span className="footer-divider" aria-hidden="true">
               ·
             </span>

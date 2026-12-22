@@ -9,6 +9,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import Logo from "../assets/Logo/technosport_logo.png";
 
 import "../styles/Header.css";
 
@@ -117,8 +118,13 @@ const Header = ({
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <a href="#top" className="header-logo">
-          MODAVE<span>.</span>
+        <a href="#top" className="logo" aria-label="TechnoSport home">
+          <img
+            src={Logo}
+            alt="TechnoSport Logo"
+            className="logo-img"
+            decoding="async"
+          />
         </a>
 
         <div className="header-search" ref={searchBoxRef}>
@@ -253,9 +259,7 @@ const Header = ({
             onClick={onOpenCart}
           >
             <ShoppingBag />
-            {cartCount > 0 && (
-              <span className="header-count">{cartCount}</span>
-            )}
+            {cartCount > 0 && <span className="header-count">{cartCount}</span>}
           </button>
         </div>
       </div>

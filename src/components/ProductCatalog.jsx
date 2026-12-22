@@ -32,6 +32,13 @@ const getImageUrl = (entry) => {
   return entry.url ?? entry.src ?? "";
 };
 
+const getProductThumbnail = (item, fallbackImage = "") =>
+  fallbackImage ||
+  getImageUrl(item?.images?.[0]) ||
+  getImageUrl(item?.image) ||
+  item?.posterUrl ||
+  "";
+
 const isActivewearProduct = (item) => {
   const haystack = [
     item.category,
@@ -121,11 +128,7 @@ const ActiveFilterChips = ({
           <X size={13} />
         </button>
       ))}
-      <button
-        type="button"
-        className="clear-filters-link"
-        onClick={onResetAll}
-      >
+      <button type="button" className="clear-filters-link" onClick={onResetAll}>
         Clear all
       </button>
     </div>
@@ -154,6 +157,52 @@ const ProductCatalog = ({
   useEffect(() => {
     setCurrentPage(1);
   }, [filters, sortBy, products]);
+
+  const catalogImagePool = useMemo(() => {
+    const urls = [];
+    const seen = new Set();
+
+    for (const prod of products) {
+      const entries = [
+        ...(Array.isArray(prod.images) ? prod.images : []),
+        prod.image,
+      ];
+      for (const entry of entries) {
+        const url = getImageUrl(entry);
+        if (url && !seen.has(url)) {
+          seen.add(url);
+          urls.push(url);
+        }
+      }
+    }
+    return urls;
+  }, [products]);
+
+  const getCardImages = (item) => {
+    if (!item) return [];
+    const ownImages = (item.images ?? []).map(getImageUrl).filter(Boolean);
+    const fallbackImage = getImageUrl(item.image) || "";
+    const baseImages =
+      ownImages.length > 0
+        ? ownImages
+        : fallbackImage
+          ? [fallbackImage]
+          : [];
+
+    const poolWithoutOwn = catalogImagePool.filter(
+      (url) => !baseImages.includes(url),
+    );
+    const targetLen = Math.max(baseImages.length, item.colors?.length ?? 1, 1);
+
+    return baseImages.length >= targetLen
+      ? baseImages
+      : [...baseImages, ...poolWithoutOwn].slice(0, targetLen);
+  };
+
+  const quickViewGalleryImages = useMemo(
+    () => getCardImages(quickViewProduct),
+    [quickViewProduct, catalogImagePool],
+  );
 
   const priceBounds = useMemo(() => {
     let min = Infinity;
@@ -253,9 +302,14 @@ const ProductCatalog = ({
     });
   };
 
-  const handleWishlistClick = (item) => {
+  const handleWishlistClick = (item, thumbnail = "") => {
+    const normalizedItem = {
+      ...item,
+      image: getProductThumbnail(item, thumbnail),
+    };
+
     if (onToggleWishlist) {
-      onToggleWishlist(item);
+      onToggleWishlist(normalizedItem);
       return;
     }
     setLocalWishlist((prev) =>
@@ -265,17 +319,9 @@ const ProductCatalog = ({
     );
   };
 
-  const handleColorChange = (productId, hex) => {
+  const handleColorChange = (productId, hex, colorIndex = 0) => {
     setSelectedColor((prev) => ({ ...prev, [productId]: hex }));
-
-    const target = products.find((item) => item.id === productId);
-    const totalImages = target?.images?.length ?? 0;
-    if (target?.colorSlidesImages && totalImages > 1) {
-      setCardImageIdx((prev) => ({
-        ...prev,
-        [productId]: ((prev[productId] ?? 0) + 1) % totalImages,
-      }));
-    }
+    setCardImageIdx((prev) => ({ ...prev, [productId]: colorIndex }));
   };
 
   const totalPages = Math.max(
@@ -367,17 +413,23 @@ const ProductCatalog = ({
         </div>
       ) : (
         <div className="catalog-grid" style={{ "--cols": columns }}>
-          {paginatedProducts.map((item) => {
+          {paginatedProducts.map((item, productIndex) => {
             const colors = item.colors ?? [];
             const activeHex = selectedColor[item.id] ?? colors[0]?.hex;
             const activeColorObj =
               colors.find((c) => c.hex === activeHex) ?? colors[0];
 
-            const activePoseIdx = cardImageIdx[item.id] ?? 0;
+            const cardImages = getCardImages(item);
+            const activeSwatchIdx = cardImageIdx[item.id] ?? 0;
+            const resolvedIdx =
+              cardImages.length > 0
+                ? (activeSwatchIdx +
+                    (activeSwatchIdx === 0 ? 0 : productIndex)) %
+                  cardImages.length
+                : 0;
+
             const coverImage =
-              getImageUrl(item.images?.[activePoseIdx]) ||
-              getImageUrl(item.images?.[0]) ||
-              getImageUrl(item.image);
+              cardImages[resolvedIdx] || getImageUrl(item.image) || "";
             const title = item.title ?? item.name ?? "Product";
             const compareAt = item.compareAt ?? item.originalPrice;
             const discountBadge =
@@ -419,7 +471,8 @@ const ProductCatalog = ({
                       aria-label={`Add ${title} to cart`}
                       onClick={() =>
                         onAddToCart?.({
-                          product: item,
+                          product: { ...item, image: coverImage },
+                          image: coverImage,
                           color: activeColorObj,
                           qty: 1,
                         })
@@ -436,7 +489,7 @@ const ProductCatalog = ({
                       data-tooltip={isWishlisted ? "Saved" : "Wishlist"}
                       aria-label={`Wishlist ${title}`}
                       aria-pressed={isWishlisted}
-                      onClick={() => handleWishlistClick(item)}
+                      onClick={() => handleWishlistClick(item, coverImage)}
                     >
                       <Heart
                         size={17}
@@ -470,17 +523,15 @@ const ProductCatalog = ({
 
                 {colors.length > 0 && (
                   <div className="swatch-row">
-                    {colors.map((c) => (
+                    {colors.map((c, colorIndex) => (
                       <button
                         type="button"
-                        key={c.hex}
-                        className={`swatch ${
-                          activeHex === c.hex ? "active" : ""
-                        }`}
+                        key={`${c.name}-${c.hex}-${colorIndex}`}
+                        className={`swatch ${activeHex === c.hex ? "active" : ""}`}
                         style={{ background: c.hex }}
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleColorChange(item.id, c.hex);
+                          handleColorChange(item.id, c.hex, colorIndex);
                         }}
                         aria-label={c.name}
                         aria-pressed={activeHex === c.hex}
@@ -507,9 +558,13 @@ const ProductCatalog = ({
       {quickViewProduct && (
         <ProductQuickViewModal
           product={quickViewProduct}
+          galleryImages={quickViewGalleryImages}
           initialColorHex={selectedColor[quickViewProduct.id]}
+          initialImageIdx={cardImageIdx[quickViewProduct.id] ?? 0}
           isWishlisted={savedIds.includes(quickViewProduct.id)}
-          onToggleWishlist={handleWishlistClick}
+          onToggleWishlist={(item) =>
+            handleWishlistClick(item, getProductThumbnail(item))
+          }
           onClose={() => setQuickViewProduct(null)}
           onColorChange={handleColorChange}
           onAddToCart={onAddToCart}
